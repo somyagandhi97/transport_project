@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport - Get a Quote</title>
+    <style>
+        /* CSS will go here (see section 2) */
+    </style>
+</head>
+<body>
+
+    <div class="quote-container">
+        <div class="quote-card">
+            <h2 class="card-header">Get Your Transport Quote</h2>
+            <p class="card-subheader">Fill in the details below for an instant estimate.</p>
+
+            <form id="quoteForm">
+                <div class="form-section active" data-step="1">
+                    <h3>1. Shipment Route</h3>
+                    <div class="input-group">
+                        <label for="origin">Origin Country/City</label>
+                        <input type="text" id="origin" name="origin" required placeholder="e.g., New York, USA">
+                    </div>
+                    <div class="input-group">
+                        <label for="destination">Destination Country/City</label>
+                        <input type="text" id="destination" name="destination" required placeholder="e.g., Shanghai, China">
+                    </div>
+                    <button type="button" class="next-btn cta-btn">Next: Cargo Details &rarr;</button>
+                </div>
+
+                <div class="form-section" data-step="2">
+                    <h3>2. Cargo Details</h3>
+                    <div class="input-group">
+                        <label for="weight">Total Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="1" placeholder="e.g., 500">
+                    </div>
+                    <div class="input-group">
+                        <label for="volume">Total Volume (m³)</label>
+                        <input type="number" id="volume" name="volume" required min="0.1" step="0.1" placeholder="e.g., 2.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="mode">Preferred Mode of Transport</label>
+                        <select id="mode" name="mode" required>
+                            <option value="">Select Mode</option>
+                            <option value="air">Air Freight (Fastest)</option>
+                            <option value="sea">Sea Freight (Cheapest)</option>
+                            <option value="road">Road/Trucking (Local)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="back-btn secondary-btn">&larr; Back</button>
+                    <button type="button" class="next-btn cta-btn">Next: Contact Info &rarr;</button>
+                </div>
+
+                <div class="form-section" data-step="3">
+                    <h3>3. Contact Information</h3>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="name@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567">
+                    </div>
+                    <button type="button" class="back-btn secondary-btn">&larr; Back</button>
+                    <button type="submit" class="submit-btn cta-btn">Submit & Get Quote</button>
+                </div>
+            </form>
+
+            <div id="quoteResult" class="result-box"></div>
+        </div>
+    </div>
+
+    <script>
+        /* JS will go here (see section 3) */
+    </script>
+    <style>
+    /* 3D and Background Setup */
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #f0f8ff 0%, #e0eafc 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* Quote Card Styling (The 3D Element) */
+    .quote-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 
+            0 25px 50px rgba(0, 0, 0, 0.2), /* Main depth shadow */
+            0 0 10px rgba(255, 255, 255, 0.6) inset; /* Subtle inner highlight for 'shine' */
+        max-width: 600px;
+        width: 90%;
+        perspective: 1000px; /* Enable 3D perspective */
+        transition: transform 0.5s ease-out;
+        transform: rotateX(0deg);
+    }
+    
+    /* Subtle 3D rotation on hover */
+    .quote-card:hover {
+        transform: translateY(-5px); 
+        box-shadow: 0 35px 70px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+        color: #4CAF50; /* Transport Green */
+        font-size: 2.2em;
+        margin-bottom: 10px;
+    }
+
+    .card-subheader {
+        color: #555;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+    }
+
+    /* Form Section and Input Styling */
+    .form-section {
+        display: none;
+        animation: fadeIn 0.5s ease-out;
+    }
+    .form-section.active {
+        display: block;
+    }
+    
+    .input-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-size: 1em;
+    }
+
+    /* Animated Focus Effect */
+    input:focus, select:focus {
+        border-color: #2196F3; /* Transport Blue */
+        box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+        outline: none;
+    }
+    
+    /* Button Styling */
+    .cta-btn {
+        background-color: #FF9800; /* Transport Orange */
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    .cta-btn:hover {
+        background-color: #e68900;
+        transform: translateY(-2px); /* Lift animation */
+    }
+    
+    .secondary-btn {
+        background-color: #aaa;
+        margin-right: 15px;
+        padding: 15px 20px;
+    }
+    .secondary-btn:hover {
+        background-color: #888;
+        transform: none;
+    }
+
+    /* Result Box Styling */
+    .result-box {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #4CAF501A; /* Light green background */
+        border: 1px solid #4CAF50;
+        border-radius: 8px;
+        color: #333;
+        font-weight: bold;
+        display: none;
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; max-height: 0; padding: 0 20px; }
+        to { opacity: 1; max-height: 200px; padding: 20px; }
+    }
+</style>
+</body>
+</html>
